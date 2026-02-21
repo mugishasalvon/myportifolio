@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - MUGISHA MAHORO Salvo | Senior Software Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --card: #ffffff;
+            --text: #334155;
+            --text-light: #64748b;
+        }
+
+        body.dark {
+            --light: #0f172a;
+            --card: #1e293b;
+            --dark: #f8fafc;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .cv-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .cv-header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cv-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .cv-contact {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .cv-contact span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cv-section {
+            margin-bottom: 2rem;
+        }
+
+        .cv-section-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+        }
+
+        .cv-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .cv-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-item-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .cv-item-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .cv-item-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-item-description {
+            color: var(--text-light);
+            padding-left: 1rem;
+        }
+
+        .cv-item-description li {
+            margin-bottom: 0.3rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skill-category {
+            margin-bottom: 1rem;
+        }
+
+        .skill-category-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .languages-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--text-light);
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .cv-container {
+                box-shadow: none;
+                padding: 2rem;
+            }
+            .print-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cv-container {
+                padding: 1.5rem;
+            }
+            .cv-name {
+                font-size: 1.8rem;
+            }
+            .skills-grid, .languages-list {
+                grid-template-columns: 1fr;
+            }
+            .cv-item-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header -->
+        <header class="cv-header">
+            <h1 class="cv-name">MUGISHA MAHORO Salvo</h1>
+            <p class="cv-title">Senior Software Developer | Full Stack Engineer</p>
+            <div class="cv-contact">
+                <span>📧 mugishasalvon@gmail.com</span>
+                <span>📱 +250 796234825</span>
+                <span>📍 Kigali, Rwanda</span>
+                <span>🔗 https://github.com/mugishasalvon</span>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="cv-section">
+            <h2 class="cv-section-title">Professional Summary</h2>
+            <p>
+                Senior Software Developer with 5+ years of experience in designing, developing, and deploying 
+                scalable web applications. Proven expertise in full-stack development using modern technologies 
+                including React, Node.js, Python, and cloud platforms. Strong track record of delivering 
+                high-quality solutions that meet business requirements and exceed client expectations.
+            </p>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="cv-section">
+            <h2 class="cv-section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML5/CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Backend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">C#/.NET</span>
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">REST APIs</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Database & Cloud</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Redis</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Tools & Practices</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">CI/CD</span>
+                        <span class="skill-tag">Agile/Scrum</span>
+                        <span class="skill-tag">Jira</span>
+                        <span class="skill-tag">Testing</span>
+                        <span class="skill-tag">Microservices</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">GraphQL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="cv-section">
+            <h2 class="cv-section-title">Work Experience</h2>
+            
+            <div class="cv-item">
+                <div class="cv-item-header">
+                    <h3 class="cv-item-title">Senior Software Developer</h3>
+                    <span class="cv-item-date">2026 - Present</span>
+                </div>
+                <p class="cv-item-subtitle">Salvo tech solution ltd, Kigali, Rwanda</p>
+                <ul class="cv-item-description">
+                    <li>Lead development of enterprise-level web applications serving 100,000+ users</li>
+                    <li>Architected and implemented microservices-based solutions using Node.js and Docker</li>
+                    <li>Mentored junior developers and conducted code reviews to ensure quality standards</li>
+                    <li>Reduced application load times by 40% through performance optimization</li>
+                    <li>Collaborated with product teams to define requirements and deliver features on time</li>
+                </ul>
+            </div>
+
+            <div class="cv-item">
+                <div class="cv-item-header">
+                    <h3 class="cv-item-title">Software Developer</h3>
+                    <span class="cv-item-date">2023 - 2025</span>
+                </div>
+                <p class="cv-item-subtitle">IT Help Desk,Gs Gikomero/tss, Kigali, Rwanda</p>
+                <ul class="cv-item-description">
+                    <li>Developed and maintained full-stack applications using React and Python/Django</li>
+                    <li>Implemented RESTful APIs and integrated third-party services</li>
+                    <li>Participated in agile ceremonies and contributed to sprint planning</li>
+                    <li>Wrote comprehensive unit and integration tests achieving 85% code coverage</li>
+                    <li>Resolved production issues and optimized database queries</li>
+                </ul>
+            </div>
+
+            <div class="cv-item">
+                <div class="cv-item-header">
+                    <h3 class="cv-item-title">Junior Software Developer</h3>
+                    <span class="cv-item-date">2022 - 2023</span>
+                </div>
+                <p class="cv-item-subtitle">StartUp Labs, Kigali, Rwanda</p>
+                <ul class="cv-item-description">
+                    <li>Built responsive frontend interfaces using HTML, CSS, and JavaScript</li>
+                    <li>Assisted in backend development with Node.js and MongoDB</li>
+                    <li>Participated in code reviews and learned best practices from senior developers</li>
+                    <li>Contributed to documentation and maintained development workflows</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="cv-section">
+            <h2 class="cv-section-title">Education</h2>
+            
+            <div class="cv-item">
+                <div class="cv-item-header">
+                    <h3 class="cv-item-title">High School Diploma of Software Development</h3>
+                    <span class="cv-item-date">2019 - 2022</span>
+                </div>
+                <p class="cv-item-subtitle">Garden TVET School, Kigali, Rwanda</p>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="cv-section">
+            <h2 class="cv-section-title">Certifications</h2>
+            <ul class="cv-item-description">
+                <li>AWS Certified Solutions Architect - Associate (2023)</li>
+                <li>Google Cloud Professional Developer (2022)</li>
+                <li>Microsoft Certified: Azure Developer Associate (2021)</li>
+                <li>Certified Kubernetes Administrator (CKA) (2023)</li>
+            </ul>
+        </section>
+
+        <!-- Languages -->
+        <section class="cv-section">
+            <h2 class="cv-section-title">Languages</h2>
+            <div class="languages-list">
+                <div class="language-item">
+                    <span>English</span>
+                    <span>Native</span>
+                </div>
+                <div class="language-item">
+                    <span>French</span>
+                    <span>Professional Working</span>
+                </div>
+                <div class="language-item">
+                    <span>Kinyarwanda</span>
+                    <span>Native</span>
+                </div>
+                <div class="language-item">
+                    <span>Swahili</span>
+                    <span>Professional Working</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="cv-section">
+            <h2 class="cv-section-title">Key Projects</h2>
+            
+            <div class="cv-item">
+                <h3 class="cv-item-title">E-Commerce Platform</h3>
+                <p class="cv-item-description">
+                    Built a full-featured online shopping platform with React, Node.js, and MongoDB. 
+                    Implemented payment integration with Stripe and achieved 99.9% uptime.
+                </p>
+            </div>
+
+            <div class="cv-item">
+                <h3 class="cv-item-title">Real-Time Analytics Dashboard</h3>
+                <p class="cv-item-description">
+                    Developed a real-time analytics dashboard using Vue.js and Python, processing 
+                    1M+ data points daily with sub-second latency.
+                </p>
+            </div>
+
+            <div class="cv-item">
+                <h3 class="cv-item-title">Healthcare Management System</h3>
+                <p class="cv-item-description">
+                    Led development of a HIPAA-compliant healthcare platform serving 50+ clinics 
+                    with patient management and appointment scheduling features.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">📄 Download CV / Print</button>
+</body>
+</html>
